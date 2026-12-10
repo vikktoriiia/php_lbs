@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fcf3fa">
+    <title>DreamList — Мій список бажань</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="storage.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">♡</span>
+            <span>DreamList<small>Твій простір для мрій</small></span>
+        </a>
+        <button class="button secondary" id="motion-toggle" type="button" aria-pressed="false">
+            Анімації: увімкнено
+        </button>
+    </div>
+</header>
+<main class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">МРІЙ · ПЛАНУЙ · ДОСЯГАЙ</span>
+            <h1>Маленькі кроки<br>до великих <span>мрій.</span></h1>
+            <p>Зберігай свої бажання, накопичуй на улюблені речі та спостерігай, як мрії стають реальністю.</p>
+            <button class="button primary" id="add-wish">＋ Нове бажання</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <span class="hero-heart">♡</span>
+            <span class="star star-one">✦</span>
+            <span class="star star-two">✧</span>
+            <span class="star star-three">✦</span>
+        </div>
+    </section>
+    <section class="statistics" aria-label="Статистика накопичень">
+        <article class="stat-card">
+            <span class="stat-icon pink">₴</span>
+            <p>Накопичено</p>
+            <strong id="total-saved">0 ₴</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon lavender">◎</span>
+            <p>Загальна ціль</p>
+            <strong id="total-price">0 ₴</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon peach">↗</span>
+            <p>Залишилося</p>
+            <strong id="total-remaining">0 ₴</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon mint">✓</span>
+            <p>Цілей досягнуто</p>
+            <strong id="total-completed">0 / 0</strong>
+        </article>
+    </section>
+    <section class="overall-panel">
+        <div class="section-heading">
+            <div>
+                <h2>Твій шлях до мрій</h2>
+                <p>Загальний прогрес накопичень</p>
+            </div>
+            <strong class="overall-percent" id="overall-percent">0%</strong>
+        </div>
+        <div class="progress-track overall-track" id="overall-track"
+             role="progressbar" aria-label="Загальний прогрес"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="overall-fill"></div>
+        </div>
+        <div class="progress-labels">
+            <span>Початок</span><span>25%</span><span>50%</span>
+            <span>75%</span><span>Мета ♡</span>
+        </div>
+    </section>
+    <section class="wishes-section">
+        <div class="section-heading">
+            <div>
+                <h2>Мої бажання ♡</h2>
+                <p id="wish-count">0 бажань</p>
+            </div>
+            <button class="button primary" id="add-wish-secondary">＋ Додати</button>
+        </div>
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Пошук бажань..." aria-label="Пошук бажань">
+            <select id="filter" aria-label="Фільтр бажань">
+                <option value="all">Усі бажання</option>
+                <option value="active">Накопичую</option>
+                <option value="completed">Ціль досягнуто</option>
+            </select>
+            <select id="sort" aria-label="Сортування бажань">
+                <option value="newest">Спочатку нові</option>
+                <option value="progress">За прогресом</option>
+                <option value="price-asc">Від дешевших</option>
+                <option value="price-desc">Від дорожчих</option>
+            </select>
+        </div>
+        <div class="wish-grid" id="wish-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+            <span>♡</span>
+            <h3>Бажань не знайдено</h3>
+            <p>Додай нове бажання або зміни параметри пошуку.</p>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    DreamList ♡ · Створено для здійснення мрій · 2026
+</footer>
+<dialog id="wish-dialog">
+    <form id="wish-form">
+        <div class="section-heading">
+            <h2 id="dialog-title">Нове бажання</h2>
+            <button type="button" class="icon-button" data-close="wish-dialog" aria-label="Закрити">×</button>
+        </div>
+        <input type="hidden" id="wish-id">
+        <label for="wish-name">Назва бажання</label>
+        <input id="wish-name" maxlength="80" required placeholder="Наприклад, фотоапарат">
+        <label for="wish-category">Категорія</label>
+        <select id="wish-category">
+            <option value="tech">Техніка</option>
+            <option value="style">Стиль та краса</option>
+            <option value="home">Дім та затишок</option>
+            <option value="travel">Подорожі</option>
+            <option value="hobby">Хобі</option>
+            <option value="other">Інше</option>
+        </select>
+        <div class="form-grid">
+            <div>
+                <label for="wish-price">Вартість, грн</label>
+                <input id="wish-price" type="number" min="0.01" max="100000000" step="0.01" required>
+            </div>
+            <div>
+                <label for="wish-saved">Накопичено, грн</label>
+                <input id="wish-saved" type="number" min="0" max="100000000" step="0.01" value="0" required>
+            </div>
+        </div>
+        <label for="wish-image">Посилання на фотографію (необов'язково)</label>
+        <input id="wish-image" type="url" placeholder="https://...">
+        <p class="form-error" id="wish-error" role="alert"></p>
+        <button class="button primary full" type="submit">Зберегти бажання</button>
+    </form>
+</dialog>
+<dialog id="deposit-dialog">
+    <form id="deposit-form">
+        <div class="section-heading">
+            <h2>Поповнення ♡</h2>
+            <button type="button" class="icon-button" data-close="deposit-dialog" aria-label="Закрити">×</button>
+        </div>
+        <p id="deposit-name"></p>
+        <input type="hidden" id="deposit-id">
+        <label for="deposit-amount">Сума поповнення, грн</label>
+        <input id="deposit-amount" type="number" min="0.01" step="0.01" required>
+        <div class="quick-amounts">
+            <button type="button" data-amount="100">+100 ₴</button>
+            <button type="button" data-amount="250">+250 ₴</button>
+            <button type="button" data-amount="500">+500 ₴</button>
+            <button type="button" data-amount="1000">+1000 ₴</button>
+        </div>
+        <p class="form-error" id="deposit-error" role="alert"></p>
+        <button class="button primary full" type="submit">Поповнити накопичення</button>
+    </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
