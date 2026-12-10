@@ -1,0 +1,9 @@
+cookies.txt
+cookies*.txt
+cookie*.txt
+*.log
+.env
+.idea/
+check_password.php
+fix_password.php
+create_test_user.php
