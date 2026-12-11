@@ -1,0 +1,4 @@
+scenario,rows,median_without_ms,median_with_ms,p95_without_ms,p95_with_ms
+"LIKE only",3354,22.84455,24.81085,36.1878,36.3619
+"LIKE + date range",58,16.39995,15.3104,25.2376,26.1646
+"Exact priority + date range",58,17.0245,9.5553,23.9196,22.8464

@@ -1,0 +1,42 @@
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient).....done
+
+
+Server Software:        Apache/2.4.58
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /pr7_fixed/api_nplus1.php?resource=tasks&limit=50
+Document Length:        8367 bytes
+
+Concurrency Level:      20
+Time taken for tests:   2.325 seconds
+Complete requests:      200
+Failed requests:        0
+Total transferred:      1736599 bytes
+HTML transferred:       1673400 bytes
+Requests per second:    86.01 [#/sec] (mean)
+Time per request:       232.518 [ms] (mean)
+Time per request:       11.626 [ms] (mean, across all concurrent requests)
+Transfer rate:          729.36 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    1   0.6      1       3
+Processing:   104  216  28.4    212     333
+Waiting:       94  215  28.5    211     332
+Total:        105  217  28.4    213     334
+
+Percentage of the requests served within a certain time (ms)
+  50%    213
+  66%    223
+  75%    232
+  80%    238
+  90%    252
+  95%    265
+  98%    291
+  99%    310
+ 100%    334 (longest request)
